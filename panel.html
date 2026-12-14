@@ -104,6 +104,21 @@
             </div>
         </div>
 
+        <section class="data-section" id="historialColonia" hidden>
+            <h3 data-i18n="idx.panel.historial">📈 Historial de consumo de la colonia</h3>
+            <p class="section-note" data-i18n="idx.panel.historialAyuda">Selecciona una colonia para ver sus periodos en orden cronológico.</p>
+            <div id="chartHistorial" class="chart"></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr>
+                        <th data-i18n="idx.th.anio">Año</th><th data-i18n="idx.th.bim">Bim.</th><th data-i18n="idx.th.fecha">Fecha</th>
+                        <th data-i18n="idx.th.total">Consumo total (m³)</th><th data-i18n="idx.th.prom">Consumo prom.</th>
+                    </tr></thead>
+                    <tbody id="historialBody"></tbody>
+                </table>
+            </div>
+        </section>
+
         <div class="data-section">
             <h3 data-i18n="idx.panel.tabla">📋 Detalle de registros</h3>
             <div class="table-wrap">
@@ -172,13 +187,15 @@
             opciones(document.getElementById('fBimestre'), dataset.bimestres,
                      v => T('com.bimestreN', { n: v }));
             opciones(document.getElementById('fAlcaldia'), dataset.alcaldias);
+            opciones(document.getElementById('fColonia'), coloniasPara(''));
             opciones(document.getElementById('fIndice'), dataset.indices,
                      v => I18N.indice(v));
         }
 
         function coloniasPara(alcaldia) {
-            if (!alcaldia) return [];
-            const lista = dataset.colonias_por_alcaldia[alcaldia] || [];
+            const lista = alcaldia
+                ? (dataset.colonias_por_alcaldia[alcaldia] || [])
+                : [...new Set(dataset.consumo_colonia.map(r => r.colonia).filter(Boolean))];
             return lista.slice().sort();
         }
 
@@ -259,11 +276,48 @@
                 graficarTop(filtradoCache);
                 graficarCorrelacion(filtradoCache);
                 graficarAlcaldia(filtradoCache);
+                graficarHistorial();
 
                 hideStatus();
             } catch (e) {
                 setStatus(T('idx.est.error', { msg: e.message }), 'error');
             }
+        }
+
+        function graficarHistorial() {
+            const colonia = document.getElementById('fColonia').value;
+            const seccion = document.getElementById('historialColonia');
+            if (!colonia) {
+                seccion.hidden = true;
+                Plotly.purge('chartHistorial');
+                document.getElementById('historialBody').innerHTML = '';
+                return;
+            }
+            const alcaldia = document.getElementById('fAlcaldia').value;
+            const filas = dataset.consumo_colonia
+                .filter(r => r.colonia === colonia && (!alcaldia || r.alcaldia === alcaldia))
+                .slice()
+                .sort((a, b) => String(a.fecha || '').localeCompare(String(b.fecha || '')));
+            seccion.hidden = false;
+            document.getElementById('historialBody').innerHTML = filas.map(r => `<tr>
+                <td>${r.anio}</td><td>${r.bimestre}</td><td>${r.fecha || '—'}</td>
+                <td>${fmt(r.consumo_total)}</td><td>${fmt(r.consumo_prom)}</td>
+            </tr>`).join('') || `<tr><td colspan="5" style="text-align:center; padding:20px;">${T('com.sinResultados')}</td></tr>`;
+            if (!filas.length) {
+                Plotly.purge('chartHistorial');
+                return;
+            }
+            Plotly.newPlot('chartHistorial', [{
+                type: 'scatter', mode: 'lines+markers',
+                x: filas.map(r => r.fecha || `${r.anio}-${r.bimestre}`),
+                y: filas.map(r => r.consumo_total || 0),
+                text: filas.map(r => T('idx.g.bimAnio', { b: r.bimestre, a: r.anio })),
+                hovertemplate: `<b>%{text}</b><br>${T('idx.g.consumoTotal')}: %{y:,.2f} m³<extra></extra>`,
+            }], {
+                margin: { t: 20, b: 55, l: 70, r: 20 },
+                xaxis: { title: { text: T('idx.g.ejePeriodo') }, automargin: true },
+                yaxis: { title: { text: T('idx.g.ejeConsumo') }, automargin: true },
+            }, { displayModeBar: false, responsive: true });
         }
 
         function graficarTop(rows) {

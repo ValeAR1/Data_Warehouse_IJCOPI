@@ -108,6 +108,8 @@
     'idx.panel.corr':     '🌡️ Correlación consumo vs. temperatura promedio (por bimestre)',
     'idx.panel.alcaldia': '📈 Consumo total por alcaldía',
     'idx.panel.tabla':    '📋 Detalle de registros',
+    'idx.panel.historial': '📈 Historial de consumo de la colonia',
+    'idx.panel.historialAyuda': 'Selecciona una colonia para ver sus periodos en orden cronológico.',
 
     'idx.th.anio':       'Año',
     'idx.th.bim':        'Bim.',
@@ -135,6 +137,7 @@
     'idx.g.ejeM3':        'm³',
     'idx.g.ejeTemp':      'Temperatura promedio (°C)',
     'idx.g.ejeConsumo':   'Consumo total (m³)',
+    'idx.g.ejePeriodo':   'Periodo',
     'idx.g.barraTemp':    'Temp °C',
     'idx.g.bimAnio':      'Bim {b} / {a}',
     'idx.g.hoverTemp':    '🌡️ Temp prom',
@@ -404,6 +407,8 @@
     'idx.panel.corr':     '🌡️ Consumption vs. mean temperature (by bimester)',
     'idx.panel.alcaldia': '📈 Total consumption by borough',
     'idx.panel.tabla':    '📋 Record detail',
+    'idx.panel.historial': '📈 Neighbourhood consumption history',
+    'idx.panel.historialAyuda': 'Select a neighbourhood to see its periods in chronological order.',
 
     'idx.th.anio':       'Year',
     'idx.th.bim':        'Bim.',
@@ -431,6 +436,7 @@
     'idx.g.ejeM3':        'm³',
     'idx.g.ejeTemp':      'Mean temperature (°C)',
     'idx.g.ejeConsumo':   'Total consumption (m³)',
+    'idx.g.ejePeriodo':   'Period',
     'idx.g.barraTemp':    'Temp °C',
     'idx.g.bimAnio':      'Bim {b} / {a}',
     'idx.g.hoverTemp':    '🌡️ Mean temp',
