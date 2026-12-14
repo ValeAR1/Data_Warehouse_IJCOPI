@@ -186,3 +186,8 @@ html:not(.figura) .zm-explorador .zm-lateral{display:flex;flex-direction:column;
   .zm-explorador #detalle,.zm-explorador #detalleVacio{margin-top:1rem}
 }
 html.figura .zm-eyebrow,html.figura .zm-map-bar,html.figura .zm-metodologia,html.figura .zm-vacio,html.figura .zm-inspector-title{display:none!important}
+.zm-periodos{margin-top:1rem}
+.zm-periodos-controles{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;margin:.7rem 0}
+.zm-periodos-controles label{font-size:.85rem;color:var(--texto-2)}
+.zm-periodos-controles select{margin-left:.35rem}
+.zm-periodos .zm-tabla{max-height:380px}

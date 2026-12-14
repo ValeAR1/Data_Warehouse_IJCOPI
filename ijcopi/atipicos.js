@@ -45,7 +45,7 @@
       cargando: 'Cargando consumo.json…', error: 'No se pudieron cargar los datos: {msg}', reintentar: 'Volver a intentar',
       'v.titulo': 'Comprobación contra evaluacion-ml/ranking_real.py',
       'v.texto': 'La página repite en el navegador el cálculo del script de Python sobre la misma exportación y compara cada conteo con la evidencia publicada.',
-      'v.colonias': 'Totales alcaldía–colonia', 'v.ceros': 'Colonias con total cero', 'v.debajo': 'Colonias bajo la media de su alcaldía',
+      'v.colonias': 'Totales alcaldía–colonia', 'v.ceros': 'Colonias con total cero', 'v.debajo': 'Colonias bajo la media de su alcaldía', 'h.titulo': 'Historial de consumo por colonia', 'h.ayuda': 'Selecciona una colonia para consultar sus periodos en orden cronológico.', 'h.colonia': 'Colonia', 'h.vacio': 'No hay registros para esta colonia.', 'h.periodo': 'Periodo', 'h.consumo': 'Consumo facturado (m³)',
       'v.agTop15': 'A_g desplegado, top 15 bajo la media', 'v.agTop47': 'A_g desplegado, top 47 bajo la media', 'v.ag15': 'A_g del lugar 15',
       'v.logTop15': 'log-A_g, top 15 bajo la media', 'v.logTop47': 'log-A_g, top 47 bajo la media', 'v.log15': 'log-A_g del lugar 15',
       'v.cruce15': 'Colonias comunes a los dos top 15', 'v.cruce47': 'Colonias comunes a los dos top 47', 'v.maxDebajo': 'A_g máximo bajo la media',
@@ -67,7 +67,7 @@
       cargando: 'Loading consumo.json…', error: 'The data could not be loaded: {msg}', reintentar: 'Try again',
       'v.titulo': 'Check against evaluacion-ml/ranking_real.py',
       'v.texto': 'The page repeats in the browser the computation of the Python script over the same export and compares every count with the published evidence.',
-      'v.colonias': 'Borough–neighbourhood totals', 'v.ceros': 'Neighbourhoods with zero total', 'v.debajo': 'Neighbourhoods below their borough mean',
+      'v.colonias': 'Borough–neighbourhood totals', 'v.ceros': 'Neighbourhoods with zero total', 'v.debajo': 'Neighbourhoods below their borough mean', 'h.titulo': 'Consumption history by neighbourhood', 'h.ayuda': 'Select a neighbourhood to see its periods in chronological order.', 'h.colonia': 'Neighbourhood', 'h.vacio': 'No records for this neighbourhood.', 'h.periodo': 'Period', 'h.consumo': 'Billed consumption (m³)',
       'v.agTop15': 'Deployed A_g, top 15 below the mean', 'v.agTop47': 'Deployed A_g, top 47 below the mean', 'v.ag15': 'A_g of the 15th entry',
       'v.logTop15': 'log-A_g, top 15 below the mean', 'v.logTop47': 'log-A_g, top 47 below the mean', 'v.log15': 'log-A_g of the 15th entry',
       'v.cruce15': 'Neighbourhoods shared by the two top 15', 'v.cruce47': 'Neighbourhoods shared by the two top 47', 'v.maxDebajo': 'Highest A_g below the mean',
@@ -85,7 +85,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = id => document.getElementById(id);
 
-  let unidades = null, verificacion = null, filtrosInicializados = false;
+  let unidades = null, filasConsumo = [], verificacion = null, filtrosInicializados = false;
 
   const media = v => v.reduce((s, x) => s + x, 0) / v.length;
   const desv = v => { const m = media(v); return Math.sqrt(v.reduce((s, x) => s + (x - m) * (x - m), 0) / v.length); };
@@ -177,11 +177,37 @@
     $('exceso').innerHTML = tabla(l.exceso);
     $('deficit').innerHTML = tabla(l.deficit);
     $('cero').innerHTML = tabla(l.cero, true);
+    opcionesHistorial();
     const p = new URLSearchParams(location.search);
     if ($('alcaldia').value) p.set('alcaldia', $('alcaldia').value); else p.delete('alcaldia');
     if ($('cuantas').value !== '15') p.set('n', $('cuantas').value); else p.delete('n');
     const s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  }
+
+  function pintarHistorial() {
+    const colonia = $('historialColonia').value;
+    const porPeriodo = new Map();
+    filasConsumo.filter(r => r.colonia === colonia).forEach(r => {
+      const k = `${r.anio}-${r.bimestre}`;
+      const p = porPeriodo.get(k) || { periodo: r.fecha || k, total: 0 };
+      p.total += Number(r.consumo_total) || 0;
+      porPeriodo.set(k, p);
+    });
+    const base = [...porPeriodo.values()].sort((a, b) => String(a.periodo).localeCompare(String(b.periodo)));
+    $('historialResultado').innerHTML = base.length
+      ? `<table><thead><tr><th>${esc(t('h.periodo'))}</th><th class="num">${esc(t('h.consumo'))}</th></tr></thead><tbody>${base.map(r => `<tr><td>${esc(r.periodo)}</td><td class="num">${fmt(r.total, 2)}</td></tr>`).join('')}</tbody></table>`
+      : `<p class="zm-meta">${esc(t('h.vacio'))}</p>`;
+  }
+
+  function opcionesHistorial() {
+    const sel = $('historialColonia');
+    const anterior = sel.value;
+    const al = $('alcaldia').value;
+    const nombres = [...new Set(filasConsumo.filter(r => !al || r.alcaldia === al).map(r => r.colonia))].sort((a, b) => a.localeCompare(b, loc()));
+    sel.innerHTML = nombres.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    sel.value = nombres.includes(anterior) ? anterior : (nombres[0] || '');
+    pintarHistorial();
   }
 
   function pintarResumen() {
@@ -253,7 +279,8 @@
       const r = await fetch('consumo.json');
       if (!r.ok) throw new Error(`consumo.json: HTTP ${r.status}`);
       const datos = await r.json();
-      unidades = calcular(datos.consumo_colonia);
+      filasConsumo = datos.consumo_colonia;
+      unidades = calcular(filasConsumo);
       verificacion = verificar(unidades);
     } catch (e) {
       console.error(e);
@@ -264,9 +291,10 @@
     }
     st.className = 'status';
     st.textContent = '';
-    ['alcaldia', 'cuantas', 'descargar'].forEach(id => { $(id).disabled = false; });
+    ['alcaldia', 'cuantas', 'descargar', 'historialColonia'].forEach(id => { $(id).disabled = false; });
     $('alcaldia').addEventListener('change', pintarListas);
     $('cuantas').addEventListener('change', pintarListas);
+    $('historialColonia').addEventListener('change', pintarHistorial);
     $('descargar').addEventListener('click', descargar);
     traducir();
   }

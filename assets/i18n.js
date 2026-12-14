@@ -73,6 +73,8 @@
     'com.todas':      'Todas',
     'com.anio':       'Año',
     'com.bimestre':   'Bimestre',
+    'com.estacion':   'Estación del año',
+    'com.temporada':  'Temporada climática',
     'com.alcaldia':   'Alcaldía',
     'com.colonia':    'Colonia',
     'com.colonias':   'Colonias',
@@ -82,6 +84,8 @@
     'com.limpiar':    '↺ Limpiar',
     'com.bimestreN':  'Bimestre {n}',
     'com.bimN':       'Bim {n}',
+    'est.Primavera':  'Primavera', 'est.Verano': 'Verano', 'est.Otoño': 'Otoño', 'est.Invierno': 'Invierno',
+    'temp.Estiaje':   'Estiaje / sequía', 'temp.Lluvia': 'Lluvia', 'temp.Transición': 'Transición',
     'com.sinResultados': 'Sin resultados',
 
     /* Niveles del índice de desarrollo. Vienen así del portal; POPULAR
@@ -108,6 +112,8 @@
     'idx.panel.corr':     '🌡️ Correlación consumo vs. temperatura promedio (por bimestre)',
     'idx.panel.alcaldia': '📈 Consumo total por alcaldía',
     'idx.panel.tabla':    '📋 Detalle de registros',
+    'idx.panel.historial': '📈 Historial de consumo de la colonia',
+    'idx.panel.historialAyuda': 'Selecciona una colonia para ver sus periodos en orden cronológico.',
 
     'idx.th.anio':       'Año',
     'idx.th.bim':        'Bim.',
@@ -135,6 +141,7 @@
     'idx.g.ejeM3':        'm³',
     'idx.g.ejeTemp':      'Temperatura promedio (°C)',
     'idx.g.ejeConsumo':   'Consumo total (m³)',
+    'idx.g.ejePeriodo':   'Periodo',
     'idx.g.barraTemp':    'Temp °C',
     'idx.g.bimAnio':      'Bim {b} / {a}',
     'idx.g.hoverTemp':    '🌡️ Temp prom',
@@ -165,6 +172,8 @@
     'map.ly.alto':     'Alto',
     'map.ly.muyAlto':  'Muy alto',
     'map.top':         '📌 Top alcaldías',
+    'map.comparacion': '📊 Comparación por periodo',
+    'map.d.alcaldia':  'Alcaldía',
 
     'map.popup.sinDatos':  'Sin datos de agua para los filtros',
     'map.popup.desglose':  'DESGLOSE POR TIPO',
@@ -369,6 +378,8 @@
     'com.todas':      'All',
     'com.anio':       'Year',
     'com.bimestre':   'Bimester',
+    'com.estacion':   'Season',
+    'com.temporada':  'Climate season',
     'com.alcaldia':   'Borough',
     'com.colonia':    'Neighbourhood',
     'com.colonias':   'Neighbourhoods',
@@ -378,6 +389,8 @@
     'com.limpiar':    '↺ Clear',
     'com.bimestreN':  'Bimester {n}',
     'com.bimN':       'Bim {n}',
+    'est.Primavera':  'Spring', 'est.Verano': 'Summer', 'est.Otoño': 'Autumn', 'est.Invierno': 'Winter',
+    'temp.Estiaje':   'Dry season / drought', 'temp.Lluvia': 'Rainy season', 'temp.Transición': 'Transition',
     'com.sinResultados': 'No results',
 
     /* Development-index levels as published by the portal. POPULAR names
@@ -404,6 +417,8 @@
     'idx.panel.corr':     '🌡️ Consumption vs. mean temperature (by bimester)',
     'idx.panel.alcaldia': '📈 Total consumption by borough',
     'idx.panel.tabla':    '📋 Record detail',
+    'idx.panel.historial': '📈 Neighbourhood consumption history',
+    'idx.panel.historialAyuda': 'Select a neighbourhood to see its periods in chronological order.',
 
     'idx.th.anio':       'Year',
     'idx.th.bim':        'Bim.',
@@ -431,6 +446,7 @@
     'idx.g.ejeM3':        'm³',
     'idx.g.ejeTemp':      'Mean temperature (°C)',
     'idx.g.ejeConsumo':   'Total consumption (m³)',
+    'idx.g.ejePeriodo':   'Period',
     'idx.g.barraTemp':    'Temp °C',
     'idx.g.bimAnio':      'Bim {b} / {a}',
     'idx.g.hoverTemp':    '🌡️ Mean temp',
@@ -461,6 +477,8 @@
     'map.ly.alto':     'High',
     'map.ly.muyAlto':  'Very high',
     'map.top':         '📌 Top boroughs',
+    'map.comparacion': '📊 Comparison by period',
+    'map.d.alcaldia':  'Borough',
 
     'map.popup.sinDatos':  'No water data for these filters',
     'map.popup.desglose':  'BREAKDOWN BY TYPE',
