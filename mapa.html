@@ -89,6 +89,13 @@
 
                 <h3 style="margin-top:18px;" data-i18n="map.top">📌 Top alcaldías</h3>
                 <ul id="topList" class="top-list"></ul>
+                <h3 style="margin-top:18px;" data-i18n="map.comparacion">📊 Comparación por periodo</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th data-i18n="map.d.alcaldia">Alcaldía</th><th data-i18n="map.d.total">Consumo total</th></tr></thead>
+                        <tbody id="seasonComparison"></tbody>
+                    </table>
+                </div>
             </aside>
         </div>
     </div>
@@ -474,6 +481,12 @@
                     <span class="val">${fmt(d.consumo_total)} m³</span>
                 </li>
             `).join('');
+            const tabla = document.getElementById('seasonComparison');
+            if (tabla) {
+                tabla.innerHTML = [...data].sort((a, b) => (b.consumo_total || 0) - (a.consumo_total || 0)).map(d => `
+                    <tr><td>${d.alcaldia}</td><td>${fmt(d.consumo_total)} m³</td></tr>
+                `).join('') || `<tr><td colspan="2">${T('com.sinResultados')}</td></tr>`;
+            }
         }
 
         function renderDetailPanel(data) {

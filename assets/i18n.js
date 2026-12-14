@@ -172,6 +172,8 @@
     'map.ly.alto':     'Alto',
     'map.ly.muyAlto':  'Muy alto',
     'map.top':         '📌 Top alcaldías',
+    'map.comparacion': '📊 Comparación por periodo',
+    'map.d.alcaldia':  'Alcaldía',
 
     'map.popup.sinDatos':  'Sin datos de agua para los filtros',
     'map.popup.desglose':  'DESGLOSE POR TIPO',
@@ -475,6 +477,8 @@
     'map.ly.alto':     'High',
     'map.ly.muyAlto':  'Very high',
     'map.top':         '📌 Top boroughs',
+    'map.comparacion': '📊 Comparison by period',
+    'map.d.alcaldia':  'Borough',
 
     'map.popup.sinDatos':  'No water data for these filters',
     'map.popup.desglose':  'BREAKDOWN BY TYPE',
