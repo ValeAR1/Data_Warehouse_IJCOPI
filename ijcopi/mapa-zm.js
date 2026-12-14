@@ -196,7 +196,7 @@
     const grupos = new Map();
     (D.consumo || []).forEach(r => { const mes = Number(String(r.fecha || '').slice(5, 7)); if (est && estacionDe(mes) !== est) return; if (temp && temporadaDe(mes) !== temp) return; const k = r.alcaldia; grupos.set(k, (grupos.get(k) || 0) + Number(r.consumo_total || 0)); });
     const filasComp = [...grupos].sort((a, b) => b[1] - a[1]);
-    document.getElementById('comparacionPeriodos').innerHTML = `<table><thead><tr><th>Alcaldía</th><th class="num">Consumo agregado (m³)</th></tr></thead><tbody>${filasComp.map(([a, v]) => `<tr><td>${esc(a)}</td><td class="num">${fmt(v, 2)}</td></tr>`).join('')}</tbody></table>`;
+    document.getElementById('comparacionPeriodos').innerHTML = `<table><caption>Comparación ordenada de alcaldías para el filtro seleccionado</caption><thead><tr><th>#</th><th>Alcaldía</th><th class="num">Consumo agregado (m³)</th></tr></thead><tbody>${filasComp.map(([a, v], i) => `<tr><td class="num">${i + 1}</td><td>${esc(a)}</td><td class="num">${fmt(v, 2)}</td></tr>`).join('')}</tbody></table>`;
   }
 
   /* Cortes por quintiles, redondeados para que la leyenda se lea */
