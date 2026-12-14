@@ -187,9 +187,16 @@
 
   function pintarHistorial() {
     const colonia = $('historialColonia').value;
-    const base = filasConsumo.filter(r => r.colonia === colonia).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)) || Number(a.bimestre) - Number(b.bimestre));
+    const porPeriodo = new Map();
+    filasConsumo.filter(r => r.colonia === colonia).forEach(r => {
+      const k = `${r.anio}-${r.bimestre}`;
+      const p = porPeriodo.get(k) || { periodo: r.fecha || k, total: 0 };
+      p.total += Number(r.consumo_total) || 0;
+      porPeriodo.set(k, p);
+    });
+    const base = [...porPeriodo.values()].sort((a, b) => String(a.periodo).localeCompare(String(b.periodo)));
     $('historialResultado').innerHTML = base.length
-      ? `<table><thead><tr><th>${esc(t('h.periodo'))}</th><th class="num">${esc(t('h.consumo'))}</th></tr></thead><tbody>${base.map(r => `<tr><td>${esc(r.fecha || `${r.anio} · ${r.bimestre}`)}</td><td class="num">${fmt(Number(r.consumo_total) || 0, 2)}</td></tr>`).join('')}</tbody></table>`
+      ? `<table><thead><tr><th>${esc(t('h.periodo'))}</th><th class="num">${esc(t('h.consumo'))}</th></tr></thead><tbody>${base.map(r => `<tr><td>${esc(r.periodo)}</td><td class="num">${fmt(r.total, 2)}</td></tr>`).join('')}</tbody></table>`
       : `<p class="zm-meta">${esc(t('h.vacio'))}</p>`;
   }
 
