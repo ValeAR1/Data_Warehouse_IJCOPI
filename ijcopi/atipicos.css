@@ -4,6 +4,10 @@
 .at-controles label{font-size:.8rem; color:var(--texto-2)}
 .at-aviso{max-width:100ch; margin:.2rem 0 1rem}
 .at-listas{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:1rem; align-items:start}
+.at-historial{margin:1rem 0}
+.at-historial label{display:block; margin:.5rem 0 .3rem; font-size:.85rem; color:var(--texto-2)}
+.at-historial select{min-width:min(100%,28rem); margin-bottom:.8rem}
+.at-historial .zm-tabla{max-height:360px}
 .at-listas .zm-card{margin-bottom:0; min-width:0}
 .at-listas .zm-tabla{max-height:520px}
 .at-listas td.num,.at-listas th.num{text-align:right; font-variant-numeric:tabular-nums}
