@@ -85,6 +85,16 @@
         </aside>
     </div>
 
+    <section class="panel zm-periodos" aria-labelledby="periodosTitulo">
+      <h2 id="periodosTitulo" data-t="periodos.titulo"></h2>
+      <p class="zm-nota" data-t="periodos.ayuda"></p>
+      <div class="zm-periodos-controles">
+        <label for="fEstacion" data-t="periodos.estacion"></label><select id="fEstacion"><option value="">Todas</option><option>Primavera</option><option>Verano</option><option>Otoño</option><option>Invierno</option></select>
+        <label for="fTemporada" data-t="periodos.temporada"></label><select id="fTemporada"><option value="">Todas</option><option>Estiaje</option><option>Lluvia</option><option>Transición</option></select>
+      </div>
+      <div id="comparacionPeriodos" class="zm-tabla" role="region" tabindex="0"></div>
+    </section>
+
     <section class="panel zm-origen">
         <details>
         <summary class="zm-origen-summary" data-t="o.titulo"></summary>

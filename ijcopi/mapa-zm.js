@@ -30,6 +30,7 @@
       'o.titulo': 'De dónde sale esta capa', 'o.versql': 'Ver la consulta SQL',
       'o.texto': 'Resultado de {sql}: {filas} filas, exportadas el {fecha}. SHA-256 {hash}…',
       'o.cmd': 'Para ver lo mismo en la base de datos:',
+      'periodos.titulo': 'Consumo por estación y temporada climática', 'periodos.ayuda': 'Filtra los periodos de lectura y compara el consumo agregado por alcaldía.', 'periodos.estacion': 'Estación del año', 'periodos.temporada': 'Temporada climática',
       'o.error': 'No se pudo cargar el SQL: {msg}. Puedes abrirlo en la página de consultas.',
       'z.cdmx': 'Ciudad de México ({n} alcaldías)', 'z.zm': 'Agregado: Edomex e Hidalgo ({n} municipios)',
       'nota.color': 'Un color más intenso solo indica un valor más alto entre los datos disponibles; no prueba que ahí se consuma más agua.',
@@ -80,6 +81,7 @@
       'o.titulo': 'Where this layer comes from', 'o.versql': 'Show the SQL query',
       'o.texto': 'Result of {sql}: {filas} rows, exported on {fecha}. SHA-256 {hash}…',
       'o.cmd': 'To see the same result in the database:',
+      'periodos.titulo': 'Consumption by season and climate period', 'periodos.ayuda': 'Filter reading periods and compare aggregated consumption by borough.', 'periodos.estacion': 'Season', 'periodos.temporada': 'Climate period',
       'o.error': 'The SQL could not be loaded: {msg}. You can open it on the queries page.',
       'z.cdmx': 'Mexico City ({n} boroughs)', 'z.zm': 'Added: State of Mexico and Hidalgo ({n} municipalities)',
       'nota.color': 'A stronger colour only marks a higher value among the available data; it does not prove that more water is used there.',
@@ -186,6 +188,16 @@
   let mapa, lienzo, capaBase = null, contorno = null, estado = { ind: 'm_litros', fecha: 0, capas: new Set() };
   const D = {}, extras = {}, cortesCache = {};
   let detalleActual = null;
+
+  const estacionDe = mes => ['Invierno', 'Invierno', 'Primavera', 'Primavera', 'Verano', 'Verano', 'Verano', 'Otoño', 'Otoño', 'Otoño', 'Invierno', 'Invierno'][mes - 1];
+  const temporadaDe = mes => (mes >= 6 && mes <= 9 ? 'Lluvia' : (mes === 5 || mes === 10 ? 'Transición' : 'Estiaje'));
+  function pintarComparacion() {
+    const est = document.getElementById('fEstacion').value, temp = document.getElementById('fTemporada').value;
+    const grupos = new Map();
+    (D.consumo || []).forEach(r => { const mes = Number(String(r.fecha || '').slice(5, 7)); if (est && estacionDe(mes) !== est) return; if (temp && temporadaDe(mes) !== temp) return; const k = r.alcaldia; grupos.set(k, (grupos.get(k) || 0) + Number(r.consumo_total || 0)); });
+    const filasComp = [...grupos].sort((a, b) => b[1] - a[1]);
+    document.getElementById('comparacionPeriodos').innerHTML = `<table><thead><tr><th>Alcaldía</th><th class="num">Consumo agregado (m³)</th></tr></thead><tbody>${filasComp.map(([a, v]) => `<tr><td>${esc(a)}</td><td class="num">${fmt(v, 2)}</td></tr>`).join('')}</tbody></table>`;
+  }
 
   /* Cortes por quintiles, redondeados para que la leyenda se lea */
   function quintiles(vals) {
@@ -598,9 +610,9 @@
       if (!r.ok) throw new Error(`${n}: HTTP ${r.status}`);
       return r.json();
     });
-    const [man, tablas, mun, col, acu, poz, pre, mes, seq, cal, geo] = await Promise.all(
+    const [man, tablas, mun, col, acu, poz, pre, mes, seq, cal, geo, consumo] = await Promise.all(
       ['manifiesto', '02_tablas_del_almacen', '03_municipios_zm', '04_colonias_zm', '05_acuiferos_zm', '06_pozos_zm',
-        '07_presas', '08_presas_mensual', '09_sequia_zm', '10_calidad_zm', '12_geometrias'].map(pedir));
+        '07_presas', '08_presas_mensual', '09_sequia_zm', '10_calidad_zm', '12_geometrias'].map(pedir).concat(fetch('consumo.json', { cache: 'no-cache' }).then(r => r.json())));
     D.manifiesto = man;
     D.tablas = tablas;
     D.municipios = filas(mun);
@@ -615,6 +627,7 @@
     seq.filas.forEach(([m, f, s]) => { (D.sequia[f] = D.sequia[f] || {})[m] = s; });
     D.fechas = Object.keys(D.sequia).sort();
     D.geo = { municipio: {}, colonia: {}, acuifero: {} };
+    D.consumo = consumo.consumo_colonia || [];
     geo.filas.forEach(([capa, clave, g]) => { D.geo[capa][clave] = JSON.parse(g); });
   }
 
@@ -678,6 +691,9 @@
     });
     if (window.ResizeObserver) new ResizeObserver(() => mapa.invalidateSize()).observe(document.getElementById('map'));
     document.getElementById('indicador').addEventListener('change', e => elegir(e.target.value));
+    document.getElementById('fEstacion').addEventListener('change', pintarComparacion);
+    document.getElementById('fTemporada').addEventListener('change', pintarComparacion);
+    pintarComparacion();
     document.querySelectorAll('[data-capa]').forEach(c => c.addEventListener('change', () => alternar(c.dataset.capa, c.checked)));
     elegir(estado.ind);
 
