@@ -73,6 +73,8 @@
     'com.todas':      'Todas',
     'com.anio':       'Año',
     'com.bimestre':   'Bimestre',
+    'com.estacion':   'Estación del año',
+    'com.temporada':  'Temporada climática',
     'com.alcaldia':   'Alcaldía',
     'com.colonia':    'Colonia',
     'com.colonias':   'Colonias',
@@ -82,6 +84,8 @@
     'com.limpiar':    '↺ Limpiar',
     'com.bimestreN':  'Bimestre {n}',
     'com.bimN':       'Bim {n}',
+    'est.Primavera':  'Primavera', 'est.Verano': 'Verano', 'est.Otoño': 'Otoño', 'est.Invierno': 'Invierno',
+    'temp.Estiaje':   'Estiaje / sequía', 'temp.Lluvia': 'Lluvia', 'temp.Transición': 'Transición',
     'com.sinResultados': 'Sin resultados',
 
     /* Niveles del índice de desarrollo. Vienen así del portal; POPULAR
@@ -372,6 +376,8 @@
     'com.todas':      'All',
     'com.anio':       'Year',
     'com.bimestre':   'Bimester',
+    'com.estacion':   'Season',
+    'com.temporada':  'Climate season',
     'com.alcaldia':   'Borough',
     'com.colonia':    'Neighbourhood',
     'com.colonias':   'Neighbourhoods',
@@ -381,6 +387,8 @@
     'com.limpiar':    '↺ Clear',
     'com.bimestreN':  'Bimester {n}',
     'com.bimN':       'Bim {n}',
+    'est.Primavera':  'Spring', 'est.Verano': 'Summer', 'est.Otoño': 'Autumn', 'est.Invierno': 'Winter',
+    'temp.Estiaje':   'Dry season / drought', 'temp.Lluvia': 'Rainy season', 'temp.Transición': 'Transition',
     'com.sinResultados': 'No results',
 
     /* Development-index levels as published by the portal. POPULAR names

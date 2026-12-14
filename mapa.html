@@ -36,6 +36,14 @@
                 <label for="fBimestre" data-i18n="com.bimestre">Bimestre</label>
                 <select id="fBimestre"><option value="" data-i18n="com.todos">Todos</option></select>
             </div>
+            <div class="filter-group">
+                <label for="fEstacion" data-i18n="com.estacion">Estación del año</label>
+                <select id="fEstacion"><option value="" data-i18n="com.todas">Todas</option></select>
+            </div>
+            <div class="filter-group">
+                <label for="fTemporada" data-i18n="com.temporada">Temporada climática</label>
+                <select id="fTemporada"><option value="" data-i18n="com.todas">Todas</option></select>
+            </div>
             <div class="actions">
                 <button class="btn btn-primary" onclick="aplicarFiltros()" data-i18n="com.consultar">🔍 Consultar</button>
                 <button class="btn btn-secondary" onclick="limpiarFiltros()" data-i18n="com.limpiar">↺ Limpiar</button>
@@ -104,6 +112,22 @@
         let layersByAlcaldia = new Map();
         let ultimoResultado = [];
         let dataset = { consumo_colonia: [], anios: [], bimestres: [], colonias_por_alcaldia: {} };
+
+        function estacionDeFecha(fecha) {
+            const mes = Number(String(fecha || '').slice(5, 7));
+            const dia = Number(String(fecha || '').slice(8, 10));
+            if ((mes === 3 && dia >= 20) || mes === 4 || mes === 5 || (mes === 6 && dia < 21)) return 'Primavera';
+            if ((mes === 6 && dia >= 21) || mes === 7 || mes === 8 || (mes === 9 && dia < 23)) return 'Verano';
+            if ((mes === 9 && dia >= 23) || mes === 10 || mes === 11 || (mes === 12 && dia <= 20)) return 'Otoño';
+            return 'Invierno';
+        }
+
+        function temporadaClimaticaDeFecha(fecha) {
+            const mes = Number(String(fecha || '').slice(5, 7));
+            if ([11, 12, 1, 2, 3, 4].includes(mes)) return 'Estiaje';
+            if ([6, 7, 8, 9].includes(mes)) return 'Lluvia';
+            return 'Transición';
+        }
 
         function initMap() {
             map = L.map('map').setView(CDMX_CENTER, CDMX_ZOOM);
@@ -191,9 +215,13 @@
         function filtrarFilas() {
             const anio = document.getElementById('fAnio').value;
             const bim = document.getElementById('fBimestre').value;
+            const estacion = document.getElementById('fEstacion').value;
+            const temporada = document.getElementById('fTemporada').value;
             return dataset.consumo_colonia.filter(f => {
                 if (anio && String(f.anio) !== String(anio)) return false;
                 if (bim && String(f.bimestre) !== String(bim)) return false;
+                if (estacion && estacionDeFecha(f.fecha) !== estacion) return false;
+                if (temporada && temporadaClimaticaDeFecha(f.fecha) !== temporada) return false;
                 return true;
             });
         }
@@ -506,7 +534,7 @@
         }
 
         function limpiarFiltros() {
-            ['fAnio', 'fBimestre'].forEach(id => document.getElementById(id).value = '');
+            ['fAnio', 'fBimestre', 'fEstacion', 'fTemporada'].forEach(id => document.getElementById(id).value = '');
             aplicarFiltros();
         }
 
@@ -544,6 +572,8 @@
             opciones(document.getElementById('fAnio'), dataset.anios);
             opciones(document.getElementById('fBimestre'), dataset.bimestres,
                      v => T('com.bimN', { n: v }));
+            opciones(document.getElementById('fEstacion'), ['Primavera', 'Verano', 'Otoño', 'Invierno'], v => T('est.' + v));
+            opciones(document.getElementById('fTemporada'), ['Estiaje', 'Lluvia', 'Transición'], v => T('temp.' + v));
         }
 
         /* Cambio de idioma. No se vuelve a llamar a aplicarFiltros(): eso
